@@ -19,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans bg-bg text-ink antialiased min-h-screen">
         <LocaleSync />
         {children}
+        <div className="grain-overlay" aria-hidden />
       </body>
     </html>
   )

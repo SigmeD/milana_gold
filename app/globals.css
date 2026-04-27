@@ -37,3 +37,15 @@ button, input, textarea, select, .card { border-radius: 0; }
 
 .hairline { height: 1px; background: var(--line); }
 .hairline-gold { height: 1px; background: var(--gold-dim); }
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background-image: url('/noise.svg');
+  background-size: 200px 200px;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+}
+[data-theme='light'] .grain-overlay { opacity: 0.04; mix-blend-mode: multiply; }
