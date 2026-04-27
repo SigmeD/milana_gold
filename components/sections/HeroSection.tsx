@@ -7,7 +7,8 @@ export function HeroSection({ t, locale }: { t: Translations; locale: Locale }) 
   const overline = locale === 'en'
     ? 'İSTANBUL · KAPALIÇARŞI · EST. 1924'
     : 'ИСТАНБУЛ · KAPALIÇARŞI · С 1924'
-  const accent = locale === 'en' ? 'Hand-crafted gold' : 'Ручная работа'
+  // Allura supports Latin only — keep the script accent locale-agnostic.
+  const accent = 'Kapalıçarşı'
   return (
     <section className="relative h-[88vh] min-h-[600px] w-full overflow-hidden">
       <video
