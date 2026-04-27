@@ -7,7 +7,8 @@ export function FooterSection({ t, locale }: { t: Translations; locale: Locale }
     <footer className="mt-24 border-t border-line">
       <div className="max-w-content mx-auto px-5 md:px-8 lg:px-16 py-16 grid grid-cols-2 md:grid-cols-4 gap-12">
         <div>
-          <div className="font-script text-3xl text-gold mb-4">Mila Gold</div>
+          <p className="text-[10px] tracking-caps uppercase text-ink-mute mb-3">EST. 1924 · İstanbul</p>
+          <div className="font-script text-3xl text-gold mb-4 leading-none">Mila Gold</div>
           <p className="text-ink-dim text-[13px] leading-relaxed">{t.about.address}</p>
         </div>
         <div>
