@@ -25,7 +25,10 @@ export default function CatalogEN({ searchParams }: { searchParams: Search }) {
         <header className="mb-12 flex items-end justify-between gap-6 flex-wrap">
           <div>
             <h1 className="font-light text-[clamp(32px,5vw,56px)] tracking-display">{en.catalog.title}</h1>
-            <p className="mt-2 text-[12px] tracking-caps uppercase text-ink-dim">{pluralizeItems(sorted.length, 'en')}</p>
+            <div className="mt-3 flex items-center gap-3">
+              <span className="block w-12 h-px bg-gold-dim" aria-hidden />
+              <p className="text-[12px] tracking-caps uppercase text-ink-dim">{pluralizeItems(sorted.length, 'en')}</p>
+            </div>
           </div>
           <SortDropdown t={en} />
         </header>
