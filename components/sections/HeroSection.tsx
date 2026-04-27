@@ -4,6 +4,10 @@ import { Button } from '@/components/ui/Button'
 
 export function HeroSection({ t, locale }: { t: Translations; locale: Locale }) {
   const prefix = locale === 'en' ? '/en' : ''
+  const overline = locale === 'en'
+    ? 'İSTANBUL · KAPALIÇARŞI · EST. 1924'
+    : 'ИСТАНБУЛ · KAPALIÇARŞI · С 1924'
+  const accent = locale === 'en' ? 'Hand-crafted gold' : 'Ручная работа'
   return (
     <section className="relative h-[88vh] min-h-[600px] w-full overflow-hidden">
       <video
@@ -14,15 +18,18 @@ export function HeroSection({ t, locale }: { t: Translations; locale: Locale }) 
         playsInline
         preload="auto"
         poster="/photos/hero/hero-1.jpg"
-      >
-        <source src="/photos/hero/hero-1.mp4" type="video/mp4" />
-      </video>
+      />
       <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/40 to-bg/20" />
       <div className="relative h-full max-w-content mx-auto px-5 md:px-8 lg:px-16 flex flex-col justify-end pb-24">
+        <div className="flex items-center gap-4 mb-8">
+          <span className="block w-10 h-px bg-gold" aria-hidden />
+          <p className="text-[11px] tracking-caps uppercase text-gold">{overline}</p>
+        </div>
         <h1 className="font-sans font-light tracking-display text-[clamp(48px,8vw,120px)] leading-[0.95] text-ink whitespace-pre-line max-w-3xl">
           {t.hero.title}
         </h1>
         <p className="mt-6 text-ink-dim text-[clamp(14px,1.6vw,18px)] italic max-w-xl">{t.hero.subtitle}</p>
+        <p className="mt-2 font-script text-[clamp(28px,3.5vw,44px)] text-gold leading-none">{accent}</p>
         <div className="mt-10 flex flex-wrap gap-4">
           <Link href={`${prefix}/catalog?ar=true`}><Button variant="outline" size="lg">{t.hero.ctaAR}</Button></Link>
           <Link href={`${prefix}/catalog`}><Button variant="ghost" size="lg">{t.hero.ctaCatalog}</Button></Link>
