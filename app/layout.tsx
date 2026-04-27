@@ -1,6 +1,7 @@
 import { montserrat, heritage } from './fonts'
 import './globals.css'
 import type { Metadata } from 'next'
+import { LocaleSync } from '@/components/layout/LocaleSync'
 
 export const metadata: Metadata = {
   title: 'Mila Gold — Istanbul Jewelry',
@@ -15,7 +16,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: fouc }} />
       </head>
-      <body className="font-sans bg-bg text-ink antialiased min-h-screen">{children}</body>
+      <body className="font-sans bg-bg text-ink antialiased min-h-screen">
+        <LocaleSync />
+        {children}
+      </body>
     </html>
   )
 }
