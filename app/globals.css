@@ -1,3 +1,39 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root, [data-theme='dark'] {
+  --bg: #0A0907;
+  --bg-elev: #14110D;
+  --bg-warm: #1C1812;
+  --ink: #F5EFE3;
+  --ink-dim: #A89F8C;
+  --ink-mute: #6B6354;
+  --gold: #F0BB53;
+  --gold-light: #FFD47E;
+  --gold-dim: #8C6E32;
+  --line: #2A241B;
+  --success: #A8C99A;
+  --danger: #C97B68;
+}
+
+[data-theme='light'] {
+  --bg: #FAF6EE;
+  --bg-elev: #FFFFFF;
+  --bg-warm: #F0EAD9;
+  --ink: #1A1612;
+  --ink-dim: #6B6354;
+  --ink-mute: #8A8175;
+  --gold: #B89030;
+  --gold-light: #D6A847;
+  --gold-dim: #8C6E32;
+  --line: #E5DDC8;
+}
+
+html { scroll-behavior: smooth; }
+body { font-feature-settings: 'liga', 'kern'; }
+
+button, input, textarea, select, .card { border-radius: 0; }
+
+.hairline { height: 1px; background: var(--line); }
+.hairline-gold { height: 1px; background: var(--gold-dim); }
