@@ -2,13 +2,14 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { Translations, Locale } from '@/lib/i18n/types'
 import { Button } from '@/components/ui/Button'
+import { FadeIn } from '@/components/ui/FadeIn'
 
 export function SarayTeaser({ t, locale }: { t: Translations; locale: Locale }) {
   const prefix = locale === 'en' ? '/en' : ''
   return (
     <section className="relative bg-bg-warm overflow-hidden">
       <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "url('/photos/ottoman-pattern.svg')", backgroundSize: '320px' }} aria-hidden />
-      <div className="relative max-w-content mx-auto px-5 md:px-8 lg:px-16 py-24 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+      <FadeIn className="relative max-w-content mx-auto px-5 md:px-8 lg:px-16 py-24 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
         <div className="relative aspect-[4/5] order-2 md:order-1">
           <Image src="/photos/saray/teaser.jpg" alt="Saray collection" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
         </div>
@@ -20,7 +21,7 @@ export function SarayTeaser({ t, locale }: { t: Translations; locale: Locale }) 
             <Link href={`${prefix}/collections/saray`}><Button variant="outline" size="lg">{t.saray.teaserCTA}</Button></Link>
           </div>
         </div>
-      </div>
+      </FadeIn>
     </section>
   )
 }
