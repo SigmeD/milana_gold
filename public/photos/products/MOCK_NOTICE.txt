@@ -1,0 +1,20 @@
+MOCK PHOTOS — REPLACE BEFORE PUBLIC RELEASE
+
+All product photos in this directory are temporary placeholders generated for the
+prototype demo. Each SKU directory contains 1.jpg and 2.jpg with a generic
+"Mila Gold placeholder" graphic (800x800).
+
+Before sharing the build with anyone outside the development team:
+  1. Replace every photo under public/photos/products/<SKU>/*.jpg with real
+     product photos provided by the client (Atasay/SOKOLOV product shots used
+     during prototype development must be removed for licensing reasons).
+  2. Replace category photos in public/photos/categories/{rings,earrings,chains,
+     necklaces}.jpg.
+  3. Replace hero videos public/photos/hero/hero-{1,2,3}.mp4 (5-8s, 1080p, no
+     audio) and posters hero-{1,2,3}.jpg.
+  4. Replace Saray heritage shots in public/photos/saray/.
+  5. Replace AR composite mocks in public/photos/ar-mock/.
+  6. Replace public/photos/about/workshop.jpg with the Grand Bazaar workshop photo.
+
+The brand-source files at the repository root (MilanoGold_*.{md,xlsx},
+БрендБук.pdf, brandbook.txt, files.zip) remain untracked — do not commit them.
