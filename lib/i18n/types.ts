@@ -55,7 +55,6 @@ export type Translations = {
     price: string
     collection: string
     clearAll: string
-    resultsCount: (n: number) => string
   }
   ar: { title: string; statusNote: string; takePhoto: string; addToCart: string }
   cart: {
@@ -76,7 +75,6 @@ export type Translations = {
     payment: string
     placeOrder: string
     orderSuccessHeading: string
-    orderSuccessBody: (orderId: string) => string
     continueShopping: string
   }
   account: {

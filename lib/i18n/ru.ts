@@ -56,7 +56,6 @@ export const ru: Translations = {
     price: 'Цена',
     collection: 'Коллекция',
     clearAll: 'Сбросить',
-    resultsCount: (n) => `${n} ${n === 1 ? 'изделие' : n < 5 ? 'изделия' : 'изделий'}`,
   },
   ar: {
     title: 'AR-примерка',
@@ -82,7 +81,6 @@ export const ru: Translations = {
     payment: 'Оплата',
     placeOrder: 'Подтвердить заказ',
     orderSuccessHeading: 'Teşekkürler',
-    orderSuccessBody: (id) => `Заказ ${id} принят и собирается в Стамбуле`,
     continueShopping: 'Продолжить покупки',
   },
   account: {

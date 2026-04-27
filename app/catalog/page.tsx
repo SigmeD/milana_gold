@@ -6,6 +6,7 @@ import { FilterRail } from '@/components/catalog/FilterRail'
 import { SortDropdown } from '@/components/catalog/SortDropdown'
 import { products, type Category, type Collection, type Metal } from '@/lib/mocks/products'
 import { applyFilters, applySort, type SortKey } from '@/lib/utils/filterProducts'
+import { pluralizeItems } from '@/lib/i18n/plurals'
 
 type Search = { category?: string; metal?: string; collection?: string; ar?: string; sort?: string }
 
@@ -24,7 +25,7 @@ export default function CatalogRU({ searchParams }: { searchParams: Search }) {
         <header className="mb-12 flex items-end justify-between gap-6 flex-wrap">
           <div>
             <h1 className="font-light text-[clamp(32px,5vw,56px)] tracking-display">{ru.catalog.title}</h1>
-            <p className="mt-2 text-[12px] tracking-caps uppercase text-ink-dim">{ru.catalog.resultsCount(sorted.length)}</p>
+            <p className="mt-2 text-[12px] tracking-caps uppercase text-ink-dim">{pluralizeItems(sorted.length, 'ru')}</p>
           </div>
           <SortDropdown t={ru} />
         </header>

@@ -52,7 +52,6 @@ export const en: Translations = {
     price: 'Price',
     collection: 'Collection',
     clearAll: 'Clear all',
-    resultsCount: (n) => `${n} ${n === 1 ? 'item' : 'items'}`,
   },
   ar: { title: 'AR Try-on', statusNote: 'Prototype — real try-on coming in MVP', takePhoto: 'Take photo', addToCart: 'Add to cart' },
   cart: { title: 'Cart', empty: 'Your bag is empty', emptyCTA: 'Browse the collection', subtotal: 'Subtotal', shipping: 'Shipping', shippingFree: 'Free', total: 'Total', checkout: 'Checkout', remove: 'Remove' },
@@ -63,7 +62,6 @@ export const en: Translations = {
     payment: 'Payment',
     placeOrder: 'Place order',
     orderSuccessHeading: 'Teşekkürler',
-    orderSuccessBody: (id) => `Your order ${id} is being prepared in Istanbul`,
     continueShopping: 'Continue shopping',
   },
   account: {
