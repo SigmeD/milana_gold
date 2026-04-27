@@ -1,0 +1,26 @@
+import Link from 'next/link'
+import Image from 'next/image'
+import type { Product } from '@/lib/mocks/products'
+import type { Locale } from '@/lib/i18n/types'
+import { Badge } from '@/components/ui/Badge'
+import { formatPrice } from '@/lib/utils/format'
+
+export function ProductCard({ product, locale }: { product: Product; locale: Locale }) {
+  const prefix = locale === 'en' ? '/en' : ''
+  const primary = product.images[0] ?? '/photos/_placeholder.jpg'
+  const secondary = product.images[1] ?? primary
+  return (
+    <Link href={`${prefix}/catalog/${product.sku}`} className="group block">
+      <div className="relative aspect-[3/4] bg-bg-elev overflow-hidden">
+        <Image src={primary} alt={product.name[locale]} fill sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw" className="object-cover transition-opacity duration-500 group-hover:opacity-0" />
+        <Image src={secondary} alt="" fill sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw" className="object-cover absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+        {product.arReady && <div className="absolute top-3 right-3"><Badge variant="gold">AR</Badge></div>}
+        {!product.inStock && <div className="absolute inset-0 bg-bg/60 flex items-center justify-center"><span className="text-[11px] tracking-caps uppercase text-ink-dim">Out of stock</span></div>}
+      </div>
+      <div className="pt-4 pb-2">
+        <h3 className="text-[14px] text-ink group-hover:text-gold transition-colors duration-300">{product.name[locale]}</h3>
+        <p className="mt-1 text-[12px] tracking-caps uppercase text-gold">{formatPrice(product.priceUSD, locale)}</p>
+      </div>
+    </Link>
+  )
+}
