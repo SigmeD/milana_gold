@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: 'Hand-crafted gold jewelry from the Grand Bazaar, Istanbul.',
 }
 
-const fouc = `(function(){try{var t=localStorage.getItem('milagold.theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}var l=localStorage.getItem('milagold.locale');if(l==='ru'||l==='en'){document.documentElement.setAttribute('data-locale',l);}}catch(e){}})();`
+const fouc = `(function(){try{var t=localStorage.getItem('milagold.theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}var l=localStorage.getItem('milagold.locale');if(l==='ru'||l==='en'||l==='tr'){document.documentElement.setAttribute('data-locale',l);}}catch(e){}})();`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -1,10 +1,13 @@
 'use client'
 import { ru } from './ru'
 import { en } from './en'
+import { tr } from './tr'
 import type { Locale, Translations } from './types'
 
 export function getTranslations(locale: Locale): Translations {
-  return locale === 'ru' ? ru : en
+  if (locale === 'ru') return ru
+  if (locale === 'tr') return tr
+  return en
 }
 
 export function useLocale(): Locale {

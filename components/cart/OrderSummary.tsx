@@ -11,7 +11,7 @@ export function OrderSummary({ t, locale, ctaHref, ctaLabel }: { t: Translations
   const shipping = free ? 0 : 25
   const total = subtotal + shipping
   return (
-    <aside className="border border-line bg-bg-elev p-6 sticky top-24 space-y-4">
+    <aside className="card-elev border border-line bg-bg-elev p-6 sticky top-24 space-y-4">
       <div className="flex justify-between text-[13px]">
         <span className="text-ink-dim">{t.cart.subtotal}</span>
         <span>{formatPrice(subtotal, locale)}</span>

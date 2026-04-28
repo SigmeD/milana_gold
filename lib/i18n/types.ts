@@ -1,4 +1,20 @@
-export type Locale = 'ru' | 'en'
+export type Locale = 'ru' | 'en' | 'tr'
+
+// All locales the architecture supports. Used by getTranslations and plurals.
+export const ALL_LOCALES: Locale[] = ['ru', 'en', 'tr']
+
+// Locales currently shipped — only these appear in LanguageSwitch and have
+// app/<locale>/* routes wired up. To ship TR:
+//   1) replace strings in lib/i18n/tr.ts with native-reviewed translations
+//   2) duplicate app/en/* → app/tr/* (mechanical find-replace)
+//   3) add 'tr' to this array
+export const SHIPPED_LOCALES: Locale[] = ['ru', 'en']
+
+export const LOCALE_LABELS: Record<Locale, string> = {
+  ru: 'RU',
+  en: 'EN',
+  tr: 'TR',
+}
 
 export type Translations = {
   nav: {

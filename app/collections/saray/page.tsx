@@ -6,6 +6,8 @@ import { FooterSection } from '@/components/layout/FooterSection'
 import { ProductCard } from '@/components/catalog/ProductCard'
 import { HeritageScrollSection } from '@/components/saray/HeritageScrollSection'
 import { Button } from '@/components/ui/Button'
+import { AtelierFrame } from '@/components/ui/AtelierFrame'
+import { USE_PLACEHOLDERS } from '@/lib/utils/placeholders'
 import { getProductsByCollection } from '@/lib/mocks/products'
 
 export default function SarayRU() {
@@ -14,10 +16,16 @@ export default function SarayRU() {
     <>
       <NavSection t={ru} locale="ru" />
       <main>
-        <section className="relative h-[88vh] min-h-[600px] overflow-hidden">
-          <Image src="/photos/saray/palace-hero.jpg" alt="Saray collection" fill priority sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-b from-bg/40 via-bg/30 to-bg" />
-          <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "url('/photos/ottoman-pattern.svg')", backgroundSize: '320px' }} aria-hidden />
+        <section className="relative h-[88vh] min-h-[600px] overflow-hidden on-dark">
+          {USE_PLACEHOLDERS ? (
+            <AtelierFrame variant="hero" script="Saray" caption="AN OTTOMAN HERITAGE · TOPKAPI" />
+          ) : (
+            <>
+              <Image src="/photos/saray/palace-hero.jpg" alt="Saray collection" fill priority sizes="100vw" className="object-cover" />
+              <div className="heritage-pattern absolute inset-0" style={{ backgroundImage: "url('/photos/ottoman-pattern.svg')", backgroundSize: '320px' }} aria-hidden />
+            </>
+          )}
+          <div className="absolute inset-0 scrim-cinema-soft" />
           <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
             <p className="text-[12px] tracking-caps uppercase text-gold mb-6">{ru.saray.pageSubtitle}</p>
             <h1 className="font-script text-[clamp(96px,18vw,240px)] text-gold leading-none">{ru.saray.teaserTitle}</h1>

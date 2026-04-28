@@ -4,7 +4,7 @@ import { FadeIn } from '@/components/ui/FadeIn'
 export function ARPromoBlock({ t }: { t: Translations }) {
   return (
     <section className="max-w-content mx-auto px-5 md:px-8 lg:px-16 py-24">
-      <FadeIn className="border border-line p-8 md:p-16 grid md:grid-cols-2 gap-12 items-center bg-bg-elev">
+      <FadeIn className="card-elev border border-line p-8 md:p-16 grid md:grid-cols-2 gap-12 items-center bg-bg-elev">
         <div className="aspect-video bg-bg-warm border border-line flex items-center justify-center">
           <span className="text-ink-mute text-[11px] tracking-caps uppercase">AR DEMO MOCK</span>
         </div>

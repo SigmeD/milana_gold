@@ -2,6 +2,8 @@
 import Image from 'next/image'
 import { Modal } from '@/components/ui/Modal'
 import { Button } from '@/components/ui/Button'
+import { AtelierFrame } from '@/components/ui/AtelierFrame'
+import { USE_PLACEHOLDERS } from '@/lib/utils/placeholders'
 import { useCart } from '@/lib/store/cart'
 import type { Translations } from '@/lib/i18n/types'
 import type { Product } from '@/lib/mocks/products'
@@ -15,8 +17,12 @@ export function ARModal({ open, onClose, product, t, selectedSize }: { open: boo
   }
   return (
     <Modal open={open} onClose={onClose} ariaLabel={t.ar.title} className="max-w-5xl">
-      <div className="relative aspect-video bg-bg-warm">
-        <Image src={mockImage} alt="AR mock" fill sizes="100vw" className="object-cover" />
+      <div className="relative aspect-video bg-bg-warm overflow-hidden">
+        {USE_PLACEHOLDERS ? (
+          <AtelierFrame variant="ar" script={product.name.en} caption={`AR PREVIEW · ${product.category.toUpperCase()}`} />
+        ) : (
+          <Image src={mockImage} alt="AR mock" fill sizes="100vw" className="object-cover" />
+        )}
         <div className="absolute inset-12 border border-gold/60 animate-pulse pointer-events-none">
           <span className="absolute -top-px -left-px w-6 h-6 border-l border-t border-gold" />
           <span className="absolute -top-px -right-px w-6 h-6 border-r border-t border-gold" />

@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import type { Translations, Locale } from '@/lib/i18n/types'
 import { Button } from '@/components/ui/Button'
+import { AtelierFrame } from '@/components/ui/AtelierFrame'
+import { USE_PLACEHOLDERS } from '@/lib/utils/placeholders'
 
 export function HeroSection({ t, locale }: { t: Translations; locale: Locale }) {
   const prefix = locale === 'en' ? '/en' : ''
@@ -11,16 +13,22 @@ export function HeroSection({ t, locale }: { t: Translations; locale: Locale }) 
   const accent = 'Kapalıçarşı'
   return (
     <section className="relative h-[88vh] min-h-[600px] w-full overflow-hidden">
-      <video
-        className="absolute inset-0 w-full h-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        poster="/photos/hero/hero-1.jpg"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/40 to-bg/20" />
+      {USE_PLACEHOLDERS ? (
+        <AtelierFrame variant="hero" noMark />
+      ) : (
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/photos/hero/hero-1.jpg"
+        >
+          <source src="/photos/hero/hero-1.mp4" type="video/mp4" />
+        </video>
+      )}
+      <div className="absolute inset-0 hero-scrim" />
       <div className="relative h-full max-w-content mx-auto px-5 md:px-8 lg:px-16 flex flex-col justify-end pb-24">
         <div className="flex items-center gap-4 mb-8">
           <span className="block w-10 h-px bg-gold" aria-hidden />

@@ -3,6 +3,8 @@ import { products } from '@/lib/mocks/products'
 import type { Order } from '@/lib/mocks/orders'
 import type { Translations, Locale } from '@/lib/i18n/types'
 import { Badge } from '@/components/ui/Badge'
+import { AtelierFrame } from '@/components/ui/AtelierFrame'
+import { USE_PLACEHOLDERS } from '@/lib/utils/placeholders'
 import { formatPrice } from '@/lib/utils/format'
 import { pluralizeItems } from '@/lib/i18n/plurals'
 
@@ -14,8 +16,12 @@ export function OrderListItem({ order, t, locale }: { order: Order; t: Translati
   const statusLabel = t.account[statusKey]
   return (
     <article className="border border-line p-6 flex flex-col sm:flex-row gap-6">
-      <div className="relative w-24 h-32 bg-bg-elev shrink-0">
-        {first && <Image src={first.images[0] ?? '/photos/_placeholder.jpg'} alt="" fill sizes="96px" className="object-cover" />}
+      <div className="relative w-24 h-32 bg-bg-warm shrink-0 overflow-hidden">
+        {USE_PLACEHOLDERS ? (
+          <AtelierFrame variant="tile" />
+        ) : (
+          first && <Image src={first.images[0] ?? '/photos/_placeholder.jpg'} alt="" fill sizes="96px" className="object-cover" />
+        )}
       </div>
       <div className="flex-1">
         <div className="flex flex-wrap gap-3 items-center">

@@ -17,7 +17,7 @@ export function Drawer({ open, onClose, title, children }: Props) {
   }, [open, onClose])
   return (
     <>
-      <div className={`fixed inset-0 z-50 bg-bg/70 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={onClose} aria-hidden />
+      <div className={`fixed inset-0 z-50 bg-[var(--scrim)] transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={onClose} aria-hidden />
       <aside className={`fixed top-0 right-0 z-50 h-full w-full sm:w-[420px] bg-bg-elev border-l border-line transition-transform duration-300 ease-editorial overflow-y-auto ${open ? 'translate-x-0' : 'translate-x-full'}`}>
         <div className="sticky top-0 bg-bg-elev border-b border-line px-6 py-4 flex items-center justify-between">
           <h3 className="text-[14px] tracking-caps uppercase">{title}</h3>

@@ -15,19 +15,39 @@
   --line: #2A241B;
   --success: #A8C99A;
   --danger: #C97B68;
+  --shadow-elev: 0 0 0 0 transparent;
+  --pattern-blend: normal;
+  --pattern-opacity: 0.04;
+  --atelier-pattern-opacity: 0.10;
+  --atelier-glow: rgba(255, 234, 180, 0.08);
 }
 
 [data-theme='light'] {
-  --bg: #FAF6EE;
-  --bg-elev: #FFFFFF;
-  --bg-warm: #F0EAD9;
-  --ink: #1A1612;
-  --ink-dim: #6B6354;
-  --ink-mute: #8A8175;
-  --gold: #B89030;
-  --gold-light: #D6A847;
-  --gold-dim: #8C6E32;
-  --line: #E5DDC8;
+  --bg: #F7F2E5;
+  --bg-elev: #FDF9EE;
+  --bg-warm: #ECE3CB;
+  --ink: #14100A;
+  --ink-dim: #5C5340;
+  --ink-mute: #8B816B;
+  --gold: #A87A1F;
+  --gold-light: #C9942C;
+  --gold-dim: #6F521A;
+  --line: #D9CDAE;
+  --success: #5E8050;
+  --danger: #B25A47;
+  --shadow-elev: 0 1px 2px rgba(80, 56, 18, 0.05), 0 18px 36px -16px rgba(80, 56, 18, 0.18);
+  --pattern-blend: multiply;
+  --pattern-opacity: 0.10;
+  --atelier-pattern-opacity: 0.18;
+  --atelier-glow: rgba(255, 250, 235, 0.55);
+}
+
+/* Theme-invariant tokens — used wherever the surface must read as
+   "always cinematic dark" regardless of page theme (modal scrims,
+   button text on gold). */
+:root {
+  --scrim: rgba(10, 9, 7, 0.78);
+  --btn-fg-on-gold: #14110C;
 }
 
 html { scroll-behavior: smooth; }
@@ -37,6 +57,181 @@ button, input, textarea, select, .card { border-radius: 0; }
 
 .hairline { height: 1px; background: var(--line); }
 .hairline-gold { height: 1px; background: var(--gold-dim); }
+
+/* Island that locks tokens to dark-theme values regardless of the page
+   theme. Reserved for surfaces that MUST stay cinematic (the moody
+   Saray and About full-page heroes, OOS overlays). Hero/categories
+   are theme-aware and do NOT use this. */
+.on-dark {
+  --bg: #0A0907;
+  --bg-elev: #14110D;
+  --bg-warm: #1C1812;
+  --ink: #F5EFE3;
+  --ink-dim: #BFB4A0;
+  --ink-mute: #8A8175;
+  --gold: #F0BB53;
+  --gold-light: #FFD47E;
+  --gold-dim: #8C6E32;
+  --line: #2A241B;
+  --atelier-pattern-opacity: 0.10;
+  --atelier-glow: rgba(255, 234, 180, 0.08);
+}
+
+/* Hero photography fades into page background. In dark theme the fade
+   is to deep ink (cinematic). In light theme the fade is to warm
+   parchment (editorial daylight). Same class — different palette. */
+.hero-scrim {
+  background: linear-gradient(to top,
+    var(--bg) 0%,
+    color-mix(in srgb, var(--bg) 65%, transparent) 28%,
+    color-mix(in srgb, var(--bg) 20%, transparent) 55%,
+    transparent 80%);
+}
+
+/* Category tile photography fades into the tile's own bg-warm so
+   the caption sits on solid ground while the top half stays clean
+   for the editorial numeral. */
+.category-scrim {
+  background: linear-gradient(to top,
+    var(--bg-warm) 0%,
+    color-mix(in srgb, var(--bg-warm) 65%, transparent) 32%,
+    transparent 72%);
+}
+
+/* Soft theme-invariant scrim retained for the cinematic Saray/About
+   page heroes. */
+.scrim-cinema-soft {
+  background: linear-gradient(to bottom, rgba(10,9,7,0.45) 0%, rgba(10,9,7,0.25) 50%, rgba(10,9,7,0.6) 100%);
+}
+
+/* Soft warm elevation for cards on the paper background — tone-on-tone
+   alone does not separate them. Tree-shakes to nothing on dark. */
+.card-elev { box-shadow: var(--shadow-elev); }
+
+/* Heritage SVG ornament — uses multiply on light for a printed-paper
+   feel and stays barely-there on dark. */
+.heritage-pattern {
+  opacity: var(--pattern-opacity);
+  mix-blend-mode: var(--pattern-blend);
+}
+
+/* ------------------------------------------------------------------
+   Atelier frame — editorial empty-state for missing photography.
+   Rendered behind <Image>/<video> so when the asset is a stub or
+   404s, viewers see a curated frame (warm parchment, ottoman
+   ornament, double gold inset border, optional centre monogram)
+   instead of a grey rectangle. Theme-aware end to end.
+   ------------------------------------------------------------------ */
+.atelier-frame {
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--bg-warm);
+}
+.atelier-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 60% at 50% 28%, var(--atelier-glow), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.atelier-frame .atelier-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: url('/photos/ottoman-pattern.svg');
+  background-size: 220px;
+  background-repeat: repeat;
+  opacity: var(--atelier-pattern-opacity);
+  mix-blend-mode: var(--pattern-blend);
+  pointer-events: none;
+  z-index: 0;
+}
+.atelier-frame .atelier-edge {
+  position: absolute;
+  inset: 18px;
+  border: 1px solid var(--gold-dim);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 1;
+}
+.atelier-frame .atelier-edge::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--gold-dim);
+  opacity: 0.5;
+}
+.atelier-frame--hero .atelier-edge { inset: 28px; }
+.atelier-frame--hero .atelier-edge::after { inset: -10px; }
+.atelier-frame--tile .atelier-edge { inset: 10px; }
+.atelier-frame--tile .atelier-edge::after { inset: -4px; }
+.atelier-frame--product .atelier-edge { inset: 14px; }
+.atelier-frame--product .atelier-edge::after { inset: -5px; }
+.atelier-frame--ar { background-color: var(--bg-elev); }
+
+.atelier-frame .atelier-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.atelier-frame .atelier-mark__hair {
+  display: block;
+  width: 2.25rem;
+  height: 1px;
+  background-color: var(--gold-dim);
+  opacity: 0.85;
+}
+.atelier-frame .atelier-mark__diamond {
+  display: block;
+  width: 5px;
+  height: 5px;
+  background-color: var(--gold-dim);
+  transform: rotate(45deg);
+  opacity: 0.85;
+}
+.atelier-frame .atelier-mark__script {
+  font-family: var(--font-script), cursive;
+  color: var(--gold);
+  line-height: 0.9;
+}
+.atelier-frame .atelier-mark__caps {
+  font-family: var(--font-sans), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-mute);
+  font-size: 9px;
+  font-weight: 500;
+}
+.atelier-frame--hero .atelier-mark__script { font-size: clamp(56px, 8vw, 96px); }
+.atelier-frame--tile .atelier-mark__script { font-size: clamp(28px, 3vw, 40px); }
+.atelier-frame--product .atelier-mark__script { font-size: clamp(36px, 4vw, 56px); }
+
+/* Editorial story icon hover choreography — each rotating <g> has its
+   pivot at the SVG centre (32,32). On parent .group hover the elements
+   shift to a slightly more energetic attitude (star wheels half a tooth,
+   crossed tools spread, compass arrow swings to NE). */
+.glyph-stamp-star,
+.glyph-craft-hammer,
+.glyph-craft-burin,
+.glyph-compass-arrow {
+  transform-origin: 32px 32px;
+  transform-box: view-box;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glyph-craft-hammer { transform: rotate(-32deg); }
+.glyph-craft-burin  { transform: rotate(32deg); }
+.group:hover .glyph-stamp-star    { transform: rotate(22.5deg); }
+.group:hover .glyph-craft-hammer  { transform: rotate(-42deg); }
+.group:hover .glyph-craft-burin   { transform: rotate(42deg); }
+.group:hover .glyph-compass-arrow { transform: rotate(45deg); }
 
 .grain-overlay {
   position: fixed;
@@ -48,4 +243,4 @@ button, input, textarea, select, .card { border-radius: 0; }
   opacity: 0.05;
   mix-blend-mode: overlay;
 }
-[data-theme='light'] .grain-overlay { opacity: 0.04; mix-blend-mode: multiply; }
+[data-theme='light'] .grain-overlay { opacity: 0.035; mix-blend-mode: multiply; }

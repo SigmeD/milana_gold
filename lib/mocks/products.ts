@@ -1,10 +1,12 @@
+import type { LocalizedField } from '@/lib/utils/localized'
+
 export type Category = 'rings' | 'earrings' | 'chains' | 'necklaces'
 export type Collection = 'saray' | 'bosphorus' | 'mila'
 export type Metal = '14k' | '18k' | '22k'
 
 export type Product = {
   sku: string
-  name: { ru: string; en: string }
+  name: LocalizedField
   category: Category
   collection?: Collection
   metal: Metal
@@ -13,7 +15,7 @@ export type Product = {
   priceUSD: number
   arReady: boolean
   images: string[]
-  description: { ru: string; en: string }
+  description: LocalizedField
   hallmark: 'Damga 916' | 'Damga 750' | 'Damga 585'
   inStock: boolean
 }

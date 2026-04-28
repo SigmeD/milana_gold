@@ -3,10 +3,11 @@ import { useState } from 'react'
 import { Plus, Minus } from 'lucide-react'
 import type { Translations, Locale } from '@/lib/i18n/types'
 import type { Product } from '@/lib/mocks/products'
+import { localized } from '@/lib/utils/localized'
 
 export function ProductInfoAccordions({ product, t, locale }: { product: Product; t: Translations; locale: Locale }) {
   const sections = [
-    { key: 'desc', title: t.product.description, body: product.description[locale] },
+    { key: 'desc', title: t.product.description, body: localized(product.description, locale) },
     { key: 'spec', title: t.product.specifications, body: `${t.catalog.metal}: ${product.metal} · ${t.catalog.weight}: ${product.weight}g · Hallmark: ${product.hallmark}` },
     { key: 'origin', title: t.product.madeInIstanbul, body: 'Все изделия сделаны вручную в нашей мастерской на Гранд-базаре. Каждое изделие проходит контроль качества и получает сертификат подлинности.' },
     { key: 'delivery', title: t.product.deliveryReturns, body: 'Бесплатная застрахованная доставка от $200. Возврат в течение 14 дней через российский ПВЗ.' },
