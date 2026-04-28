@@ -13,7 +13,7 @@ export default function AboutRU() {
       <main>
         <section className="relative h-[70vh] min-h-[500px] overflow-hidden on-dark">
           {USE_PLACEHOLDERS ? (
-            <AtelierFrame variant="hero" script="Atelier" caption="GRAND BAZAAR · İSTANBUL" />
+            <AtelierFrame variant="hero" noMark />
           ) : (
             <Image src="/photos/about/workshop.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
           )}

@@ -18,7 +18,7 @@ export default function SarayEN() {
       <main>
         <section className="relative h-[88vh] min-h-[600px] overflow-hidden on-dark">
           {USE_PLACEHOLDERS ? (
-            <AtelierFrame variant="hero" script="Saray" caption="AN OTTOMAN HERITAGE · TOPKAPI" />
+            <AtelierFrame variant="hero" noMark />
           ) : (
             <>
               <Image src="/photos/saray/palace-hero.jpg" alt="Saray collection" fill priority sizes="100vw" className="object-cover" />
